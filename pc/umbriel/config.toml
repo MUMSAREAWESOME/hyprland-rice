@@ -76,11 +76,7 @@ XCURSOR_SIZE = "24"
 
 [keybinds]
 
-# Applications and session
-
-"Ctrl+grave" = { action = "spawn noctalia msg plugin miixz/reaction:service all trigger" }
-"Ctrl+Shift+grave" = { action = "spawn noctalia msg plugin miixz/reaction:service all hide"  }
- 
+# Applications and session 
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+Shift+Return" = { action = "spawn kitty --class kitty-normal", repeat = false }
 "Mod+E" = { action = "spawn kitty --class kitty-spf -e spf", repeat = false }
@@ -163,6 +159,8 @@ XCURSOR_SIZE = "24"
 "Mod+Ctrl+K" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
 
+
+
 # ==============================================================================
 # Layout
 # New scrolling-layout windows start at half the output width. Without this
@@ -214,7 +212,7 @@ default_pinned = true
 [[window_rule]]
 match.app_id = "^kitty$"
 default_floating = true
-default_floating_size = { width = 0.29, height = 0.2 }
+default_floating_size = { width = 0.29, height = 0.16 }
 default_position = { x = 15, y = 15, anchor = "bottom_right" }
 
 # Make unfocused windows semi-transparent
@@ -261,3 +259,64 @@ blur_optimized = false
 enabled = true
 delay_ms = 500
 action = "overview-open"
+
+# Animation
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+[animation.windows_in]
+enabled = true
+curve = "spring:1,900"
+style = "slide"
+scale = 0.5
+
+[animation.windows_out]
+enabled = true
+curve = "spring:1,900"
+style = "fade"
+scale = 0.8
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,1000"
+
+[animation.windows_resize]
+enabled = true
+curve = "snappy"
+
+[animation.windows_opacity]
+enabled = true
+curve = "snappy"
+
+[animation.workspaces]
+style = "slide"
+enabled = true
+curve = "easeout"
+
+[animation.overview]
+enabled = true
+curve = "spring:1,800"
+workspace_curve = "spring:1,1000"
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,800"
+dim = 0.5
+blur = true
+
+[animation.dialogs]
+enabled = true
+dim = 0.3
+
+[animation.border]
+enabled = true
+curve = "spring:1,900"
+
+[animation.dim_unfocused]
+enabled = true
+dim = 0.1
+
+[animation.layers]
+enabled = false
