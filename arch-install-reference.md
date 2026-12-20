@@ -105,7 +105,7 @@ cd ..
 Install dependencies for my rice and clone the rice repo:
 
 ```bash
-sudo pacman -S umbriel luciole noctalia kitty fish starship superfile kew librewolf sddm
+sudo pacman -S umbriel luciole noctalia kitty fish starship superfile kew librewolf sddm ufw
 yay -S bibata-cursor-theme
 
 git clone https://github.com/MUMSAREAWESOME/hyprland-rice
@@ -115,9 +115,18 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/keyitdev/sddm-astronaut-
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' # Dark mode
 ```
 
+Firewall setup:
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw limit ssh
+sudo ufw enable
+```
+
 Activate services:
 
 ```bash
+sudo systemctl enable --now ufw.service
 sudo systemctl enable NetworkManager sddm
 ```
 
